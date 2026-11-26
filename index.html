@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151915">
+  <title>Характеристики сыщика</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #151915;
+      --cover: #1c211b;
+      --ink: #eee2c9;
+      --muted: #c4baa4;
+      --brass: #d5b57a;
+      --cover-rule: #57523f;
+      --typewriter: "Courier New", "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.5 var(--typewriter);
+    }
+
+    .page {
+      width: min(100% - 2rem, 58rem);
+      margin-inline: auto;
+    }
+
+    .masthead {
+      margin-top: clamp(1rem, 3vw, 2rem);
+      padding: .75rem clamp(.85rem, 3vw, 1.5rem);
+      border: 1px solid var(--cover-rule);
+      border-left: 3px double var(--brass);
+      background: var(--cover);
+    }
+
+    .edition {
+      margin: 0 0 .2rem;
+      color: var(--brass);
+      font-size: .875rem;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { line-height: 1.25; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 1.625rem);
+    }
+
+    .subtitle {
+      margin: .25rem 0 0;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+      padding: .45rem 0;
+      font-size: .9375rem;
+    }
+
+    nav a {
+      display: inline-block;
+      padding-block: .35rem;
+      color: var(--brass);
+      text-underline-offset: .24em;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 4px;
+    }
+
+    main {
+      display: grid;
+      gap: 1rem;
+      padding-block: .25rem 3rem;
+    }
+
+    main > section {
+      color-scheme: light;
+      --paper: #f0e4c7;
+      --paper-shade: #e7d8b4;
+      --ink: #30271e;
+      --muted: #574838;
+      --accent: #6d362d;
+      --rule: #9d8765;
+
+      min-width: 0;
+      padding: clamp(.85rem, 3vw, 1.65rem);
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      scroll-margin-top: 1rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: .55rem;
+      border-bottom: 3px double var(--rule);
+      color: var(--accent);
+      font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    }
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 1.35rem 0 .5rem;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    h3::after {
+      flex: 1 0 .75rem;
+      border-top: 1px solid var(--rule);
+      content: "";
+    }
+
+    h2 + h3, .split > div > h3:first-child { margin-top: 0; }
+    p { margin: .5rem 0; max-width: 72ch; }
+    ul, ol { margin: .55rem 0; padding-inline-start: 1.45rem; }
+    li + li { margin-top: .4rem; }
+    li::marker { color: var(--accent); }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .formula, .values {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .formula { white-space: nowrap; }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: .25rem;
+      max-width: 29rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .values li {
+      margin: 0;
+      padding: .3rem .1rem;
+      border: 1px solid var(--rule);
+      background: var(--paper-shade);
+      text-align: center;
+    }
+
+    .note { color: var(--muted); }
+    .agreement { color: var(--accent); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-block: .75rem;
+      border: 1px solid var(--rule);
+    }
+
+    .table-wrap:focus-visible { outline-color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    th, td {
+      padding: .5rem .65rem;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th { color: var(--accent); font-size: .9375rem; }
+    thead, tbody tr:nth-child(even) { background: var(--paper-shade); }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody th { font-weight: 400; }
+    .number, .age tbody th { white-space: nowrap; }
+    .number { text-align: center; }
+    .arrays { min-width: 16rem; }
+    .arrays :is(th, td) { padding-inline: .25rem; text-align: center; }
+    .arrays tbody th { color: var(--accent); }
+    .arrays th:first-child { border-right: 1px solid var(--rule); }
+
+    @media (max-width: 44rem) {
+      .split { grid-template-columns: minmax(0, 1fr); }
+      th, td { padding-inline: .4rem; }
+    }
+
+    @media print {
+      :root {
+        color-scheme: light;
+        --background: white;
+        --cover: white;
+        --ink: #211d16;
+        --muted: #403a30;
+        --brass: #46351b;
+        --cover-rule: #9b8d76;
+      }
+
+      body { font-size: 10pt; }
+      .page { width: 100%; }
+      .masthead { margin-top: 0; }
+      nav { display: none; }
+      main { padding-block: .5rem 0; }
+      main > section { --paper: white; padding: .65rem; }
+      h2, h3 { break-after: avoid; }
+      tr { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p class="edition">Зов Ктулху · 1920-е</p>
+      <h1>Характеристики сыщика</h1>
+      <p class="subtitle">Справочник по созданию персонажа</p>
+    </header>
+
+    <nav aria-label="Разделы справочника">
+      <a href="#rolls">Броски</a>
+      <a href="#arrays">Готовые массивы</a>
+      <a href="#points">Покупка за очки</a>
+      <a href="#movement">Скорость</a>
+      <a href="#age">Возраст</a>
+    </nav>
+
+    <main>
+      <section id="rolls">
+        <h2>Вариант 1. Метод бросков</h2>
+        <div class="split">
+          <div>
+            <h3>Стандартный метод</h3>
+            <p><strong>Физические и ментальные свойства</strong> — <b class="formula">3D6 × 5</b>.</p>
+            <p>СИЛ (Сила), ВЫН (Выносливость), ЛВК (Ловкость), НАР (Наружность), МОЩ (Мощь).</p>
+            <p><strong>Габариты и образование</strong> — <b class="formula">(2D6 + 6) × 5</b>.</p>
+            <p>ТЕЛ (Телосложение), ИНТ (Интеллект), ОБР (Образование).</p>
+          </div>
+          <div>
+            <h3>Единая формула</h3>
+            <p>Восемь раз бросьте <b class="formula">(2D6 + 5) × 5</b> и распределите результаты по характеристикам на свой выбор.</p>
+            <p class="note">Диапазон от 35% до 85%, среднее значение 60%. Медиана стандартного метода — 57%.</p>
+          </div>
+        </div>
+        <h3>Опции бросков</h3>
+        <ol>
+          <li><strong>Переброс с нуля.</strong> Если три или более характеристики получили начальное значение ниже 50%, Хранитель может разрешить отменить все результаты и перебросить кубики.</li>
+          <li><strong>Замена низких результатов.</strong> Если часто выпадают низкие значения, например три или более результата ниже 10 до умножения на 5, бросьте дополнительно <b class="formula">1D6</b> и свободно распределите очки между наименьшими бросками до умножения на 5.</li>
+          <li><strong>Произвольное распределение.</strong> Сделайте пять бросков <b class="formula">3D6</b> и три броска <b class="formula">2D6 + 6</b>, умножьте результаты на 5 и назначьте их любым характеристикам. Рекомендуемый минимум для ИНТ и ТЕЛ — 40% или по согласованию с Хранителем.</li>
+        </ol>
+      </section>
+
+      <section id="arrays">
+        <h2>Вариант 2. Готовые массивы</h2>
+        <h3>Быстрый старт</h3>
+        <p>Распределите готовые значения на <strong>460 очков</strong> между характеристиками.</p>
+        <ul class="values" aria-label="Значения быстрого старта" role="list">
+          <li>80</li><li>70</li><li>60</li><li>60</li><li>50</li><li>50</li><li>50</li><li>40</li>
+        </ul>
+        <h3 id="array-table">Альтернативные массивы</h3>
+        <p>По общему согласованию используйте <strong class="agreement">480 очков</strong>. Выберите строку или бросьте <b class="formula">1D10</b> и распределите восемь значений между характеристиками.</p>
+        <div class="table-wrap" role="region" aria-labelledby="array-table" tabindex="0">
+          <table class="arrays" aria-labelledby="array-table">
+            <thead>
+              <tr><th scope="col">1D10</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>40</td><td>50</td><td>55</td><td>60</td><td>60</td><td>70</td><td>70</td><td>75</td></tr>
+              <tr><th scope="row">2</th><td>35</td><td>50</td><td>50</td><td>60</td><td>60</td><td>75</td><td>75</td><td>75</td></tr>
+              <tr><th scope="row">3</th><td>50</td><td>50</td><td>55</td><td>55</td><td>60</td><td>60</td><td>70</td><td>80</td></tr>
+              <tr><th scope="row">4</th><td>40</td><td>45</td><td>50</td><td>50</td><td>70</td><td>70</td><td>75</td><td>80</td></tr>
+              <tr><th scope="row">5</th><td>30</td><td>50</td><td>55</td><td>60</td><td>60</td><td>70</td><td>75</td><td>80</td></tr>
+              <tr><th scope="row">6</th><td>45</td><td>45</td><td>50</td><td>50</td><td>60</td><td>70</td><td>80</td><td>80</td></tr>
+              <tr><th scope="row">7</th><td>40</td><td>40</td><td>45</td><td>60</td><td>60</td><td>70</td><td>80</td><td>85</td></tr>
+              <tr><th scope="row">8</th><td>40</td><td>40</td><td>50</td><td>50</td><td>50</td><td>80</td><td>85</td><td>85</td></tr>
+              <tr><th scope="row">9</th><td>30</td><td>40</td><td>50</td><td>50</td><td>70</td><td>70</td><td>80</td><td>90</td></tr>
+              <tr><th scope="row">10</th><td>30</td><td>35</td><td>45</td><td>50</td><td>70</td><td>75</td><td>85</td><td>90</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="points">
+        <h2>Вариант 3. Покупка за очки</h2>
+        <div class="split">
+          <div>
+            <h3>Стандартная покупка</h3>
+            <p>Распределите <strong>460 очков</strong> по восьми характеристикам.</p>
+            <p>Допустимые значения от 15% до 90%. Минимум для ИНТ и ТЕЛ — 40% или по согласованию с Хранителем.</p>
+          </div>
+          <div>
+            <h3>Расширенная покупка</h3>
+            <p>По общему согласованию распределите <strong class="agreement">480 очков</strong> по восьми характеристикам.</p>
+            <p>Максимум для каждой характеристики — 90%. Рекомендуемый минимум — 30% или по согласованию с Хранителем.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="movement">
+        <h2>Скорость</h2>
+        <div class="split">
+          <div>
+            <h3 id="movement-standard">Стандартный расчёт</h3>
+            <div class="table-wrap">
+              <table aria-labelledby="movement-standard">
+                <thead><tr><th scope="col">Условие</th><th scope="col" class="number">СКО</th></tr></thead>
+                <tbody>
+                  <tr><td>И СИЛ, и ЛВК меньше ТЕЛ</td><td class="number">7</td></tr>
+                  <tr><td>И СИЛ, и ЛВК больше ТЕЛ</td><td class="number">9</td></tr>
+                  <tr><td>В остальных случаях</td><td class="number">8</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Альтернативный расчёт</h3>
+            <p>Все персонажи-люди начинают со <strong>СКО 7</strong>.</p>
+            <ul>
+              <li><b class="formula">+1</b> к СКО, если СИЛ больше ТЕЛ.</li>
+              <li><b class="formula">+1</b> к СКО, если ЛВК больше ТЕЛ.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">К обоим методам применяются стандартные модификаторы возраста.</p>
+      </section>
+
+      <section id="age">
+        <h2 id="age-heading">Модификаторы возраста</h2>
+        <p>С 40 лет распределите суммарный штраф между СИЛ, ВЫН и ЛВК (например, −1, −2 и −2 для штрафа −5). Также уменьшите НАР и СКО и сделайте указанное число проверок улучшения ОБР.</p>
+        <div class="table-wrap">
+          <table class="age" aria-labelledby="age-heading">
+            <thead><tr><th scope="col">Возраст</th><th scope="col">Модификаторы и проверки</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15–19 лет</th><td>−5 к СИЛ, ЛВК и ОБР. Сделайте второй бросок Удачи и выберите лучший результат.</td></tr>
+              <tr><th scope="row">20–39 лет</th><td>1 проверка улучшения ОБР.</td></tr>
+              <tr><th scope="row">40–49 лет</th><td>−5 суммарно к СИЛ, ВЫН и ЛВК. −5 к НАР, −1 к СКО. 2 проверки улучшения ОБР.</td></tr>
+              <tr><th scope="row">50–59 лет</th><td>−10 суммарно к СИЛ, ВЫН и ЛВК. −10 к НАР, −2 к СКО. 3 проверки улучшения ОБР.</td></tr>
+              <tr><th scope="row">60–69 лет</th><td>−20 суммарно к СИЛ, ВЫН и ЛВК. −15 к НАР, −3 к СКО. 4 проверки улучшения ОБР.</td></tr>
+              <tr><th scope="row">70–79 лет</th><td>−40 суммарно к СИЛ, ВЫН и ЛВК. −20 к НАР, −4 к СКО. 4 проверки улучшения ОБР.</td></tr>
+              <tr><th scope="row">80+ лет</th><td>−80 суммарно к СИЛ, ВЫН и ЛВК. −25 к НАР, −5 к СКО. 4 проверки улучшения ОБР.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
