@@ -220,7 +220,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     h2 + h3, .split > div > h3:first-child { margin-top: 0; }
-    p { margin: .5rem 0; max-width: 72ch; }
+    p { margin: .5rem 0; }
     ul, ol { margin: .55rem 0; padding-inline-start: 1.45rem; }
     li + li { margin-top: .4rem; }
     li::marker { color: var(--red-ink); }
@@ -274,7 +274,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       vertical-align: top;
     }
 
-    thead th { font-size: .9375rem; text-transform: uppercase; }
+    thead th {
+      text-transform: uppercase;
+      -webkit-text-stroke: .42px currentColor;
+    }
     .number, .age tbody th { white-space: nowrap; }
     .number { text-align: right; }
     .arrays { min-width: 16rem; }
@@ -323,6 +326,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a href="#points">Покупка за очки</a>
       <a href="#movement">Скорость</a>
       <a href="#age">Возраст</a>
+      <a href="#combat">Боевые характеристики</a>
     </nav>
 
     <main>
@@ -337,9 +341,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p>ТЕЛ (Телосложение), ИНТ (Интеллект), ОБР (Образование).</p>
           </div>
           <div>
-            <h3>Единая формула</h3>
+            <h3>Альтернативный метод. Единая формула</h3>
+            <p class="note">По общему согласовнию.</p>
             <p>Восемь раз бросьте <b class="formula">(2D6 + 5) × 5</b> и распределите результаты по характеристикам на свой выбор.</p>
-            <p class="note">Диапазон от 35% до 85%, среднее значение 60%. Медиана стандартного метода — 57%.</p>
+            <!-- <p class="note">Диапазон от 35% до 85%, среднее значение 60%. Медиана стандартного метода — 57%.</p> -->
           </div>
         </div>
         <h3>Опции бросков</h3>
@@ -358,7 +363,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <li>80</li><li>70</li><li>60</li><li>60</li><li>50</li><li>50</li><li>50</li><li>40</li>
         </ul>
         <h3 id="array-table">Альтернативные массивы</h3>
-        <p>По общему согласованию используйте <strong class="agreement">480 очков</strong>. Выберите строку или бросьте <b class="formula">1D10</b> и распределите восемь значений между характеристиками.</p>
+        <p class="note">По общему согласовнию.</p>
+        <p>Используйте готовые варианты варианты значений на <strong class="agreement">480 очков</strong>. <br>Выберите строку или бросьте <b class="formula">1D10</b> и распределите полученные значения между восьмью характеристиками.</p>
         <div class="table-wrap" role="region" aria-labelledby="array-table" tabindex="0">
           <table class="arrays" aria-labelledby="array-table">
             <thead>
@@ -385,12 +391,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="split">
           <div>
             <h3>Стандартная покупка</h3>
+
             <p>Распределите <strong>460 очков</strong> по восьми характеристикам.</p>
             <p>Допустимые значения от 15% до 90%. Минимум для ИНТ и ТЕЛ — 40% или по согласованию с Хранителем.</p>
           </div>
           <div>
             <h3>Расширенная покупка</h3>
-            <p>По общему согласованию распределите <strong class="agreement">480 очков</strong> по восьми характеристикам.</p>
+            <p class="note">По общему согласовнию.</p>
+            <p>Распределите <strong class="agreement">480 очков</strong> по восьми характеристикам.</p>
             <p>Максимум для каждой характеристики — 90%. Рекомендуемый минимум — 30% или по согласованию с Хранителем.</p>
           </div>
         </div>
@@ -414,6 +422,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
           <div>
             <h3>Альтернативный расчёт</h3>
+            <p class="note">По общему согласовнию.</p>
             <p>Все персонажи-люди начинают со <strong>СКО 7</strong>.</p>
             <ul>
               <li><b class="formula">+1</b> к СКО, если СИЛ больше ТЕЛ.</li>
@@ -421,7 +430,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </ul>
           </div>
         </div>
-        <p class="note">К обоим методам применяются стандартные модификаторы возраста.</p>
       </section>
 
       <section id="age">
@@ -438,6 +446,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <tr><th scope="row">60–69 лет</th><td>−20 суммарно к СИЛ, ВЫН и ЛВК. −15 к НАР, −3 к СКО. 4 проверки улучшения ОБР.</td></tr>
               <tr><th scope="row">70–79 лет</th><td>−40 суммарно к СИЛ, ВЫН и ЛВК. −20 к НАР, −4 к СКО. 4 проверки улучшения ОБР.</td></tr>
               <tr><th scope="row">80+ лет</th><td>−80 суммарно к СИЛ, ВЫН и ЛВК. −25 к НАР, −5 к СКО. 4 проверки улучшения ОБР.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="combat">
+        <h2 id="combat-heading">Боевые характеристики</h2>
+        <p>Бонус к урону (БкУ) и комплекция определяются по сумме <strong>СИЛ + ТЕЛ</strong> (силы и телосложения).</p>
+        <div class="table-wrap">
+          <table aria-labelledby="combat-heading">
+            <thead>
+              <tr><th scope="col">СИЛ + ТЕЛ</th><th scope="col" class="number">БкУ</th><th scope="col" class="number">Комплекция</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2–64</th><td class="number">−2</td><td class="number">−2</td></tr>
+              <tr><th scope="row">65–84</th><td class="number">−1</td><td class="number">−1</td></tr>
+              <tr><th scope="row">85–124</th><td class="number">0</td><td class="number">0</td></tr>
+              <tr><th scope="row">125–164</th><td class="number"><b class="formula">+1D4</b></td><td class="number">+1</td></tr>
+              <tr><th scope="row">165–204</th><td class="number"><b class="formula">+1D6</b></td><td class="number">+2</td></tr>
             </tbody>
           </table>
         </div>
