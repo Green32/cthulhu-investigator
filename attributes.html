@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>Производные показатели | Полевой справочник</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <script src="navigation.js" defer></script>
+  <script src="data/attributes.js" defer></script>
+  <script src="render-data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Полевой справочник</a>
+      <div class="nav-group site-nav-group" data-menu-label="Меню">
+        <nav class="site-nav" aria-label="Разделы справочника">
+          <a href="creation.html" aria-current="true">Создание сыщика</a>
+          <a href="rules.html">Правила игры</a>
+          <a href="professions.html">Профессии</a>
+          <a href="items.html">Предметы</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <noscript><p class="lead">Для просмотра таблиц и списков включи JavaScript.</p></noscript>
+    <div class="nav-group chapter-nav-group" data-menu-label="Этапы создания">
+      <nav class="chapter-nav" aria-label="Создание сыщика">
+        <a href="creation.html">Порядок создания</a>
+        <a href="characteristics.html">Характеристики</a>
+        <a href="attributes.html" aria-current="page">Производные</a>
+        <a href="professions.html">Профессии</a>
+        <a href="skills.html">Навыки</a>
+        <a href="backstory.html">Предыстория</a>
+        <a href="equipment.html">Снаряжение</a>
+      </nav>
+    </div>
+    <header class="masthead">
+      <h1>Производные показатели</h1>
+      <div class="nav-group section-nav-group" data-menu-label="На этой странице">
+        <nav class="section-nav" aria-label="На этой странице">
+          <a href="#values">ПЗ, Рассудок, ПМ и Удача</a>
+          <a href="#movement">Скорость</a>
+          <a href="#combat">Бонус к урону и комплекция</a>
+        </nav>
+      </div>
+      <p class="lead">Используй характеристики после возрастных поправок и улучшения ОБР.</p>
+    </header>
+    <div class="stack">
+    <section class="paper" id="values">
+      <h2>Что записать в лист</h2>
+      <div data-guide-section="attributes.values"></div>
+      <p>Рядом с каждой характеристикой запиши половину и пятую часть. Деление округляй вниз. Например, <strong>67 / 33 / 13</strong>.</p>
+      <details>
+        <summary>Пересмотренный учет Рассудка · Помощник Хранителя</summary>
+        <p>При использовании этой альтернативы в графу «Изменен» запиши пятую часть МОЩ.</p>
+      </details>
+    </section>
+    <section class="paper" id="movement">
+      <h2>Скорость</h2>
+      <div data-guide-section="attributes.movement"></div>
+      <p>Примени <a href="characteristics.html#age">возрастную поправку</a>. По стандартному правилу человек может пройти до <strong>СКО × 5 метров</strong> за раунд.</p>
+      <details>
+        <summary>Альтернативный расчет · по согласованию</summary>
+        <p>Начни с 7. Добавь 1 за СИЛ выше ТЕЛ и еще 1 за ЛВК выше ТЕЛ. Затем примени возрастную поправку.</p>
+      </details>
+    </section>
+    <section class="paper" id="combat">
+      <h2>Бонус к урону и комплекция</h2>
+      <p>Сложи <strong>СИЛ + ТЕЛ</strong>. БкУ применяется к урону ближнего боя. Комплекция нужна для маневров и погонь.</p>
+      <div data-guide-section="attributes.combat"></div>
+      <p>За каждые следующие 80 пунктов суммы добавляй еще 1D6 к БкУ и 1 к комплекции.</p>
+    </section>
+    </div>
+    <nav class="pagination" aria-label="Соседние шаги">
+      <a href="characteristics.html">Характеристики</a>
+      <a href="professions.html">Профессии</a>
+    </nav>
+  </main>
+  <footer class="shell site-footer">
+    <p>Зов Ктулху · 7-я редакция</p>
+  </footer>
+</body>
+</html>

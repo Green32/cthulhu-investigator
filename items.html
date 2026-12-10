@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>Предметы | Полевой справочник</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <script src="navigation.js" defer></script>
+  <script src="data/items.js" defer></script>
+  <script src="render-data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Полевой справочник</a>
+      <div class="nav-group site-nav-group" data-menu-label="Меню">
+        <nav class="site-nav" aria-label="Разделы справочника">
+          <a href="creation.html">Создание сыщика</a>
+          <a href="rules.html">Правила игры</a>
+          <a href="professions.html">Профессии</a>
+          <a href="items.html" aria-current="page">Предметы</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <noscript><p class="lead">Для просмотра таблиц и списков включи JavaScript.</p></noscript>
+    <header class="masthead">
+      <h1>Предметы</h1>
+      <div class="nav-group section-nav-group" data-menu-label="На этой странице">
+        <nav class="section-nav" aria-label="На этой странице">
+          <a href="#possessions">Вещи сыщика 1920-х</a>
+          <a href="#starting-gear">Снаряжение при создании</a>
+        </nav>
+      </div>
+    </header>
+    <div class="stack">
+    <section class="paper" id="possessions">
+      <h2>Вещи сыщика 1920-х</h2>
+      <div data-guide-section="items.everyday"></div>
+      <p class="note">Примеры из «Помощника Хранителя». Выбирай вещи по профессии, предыстории и достатку сыщика.</p>
+    </section>
+    <section class="paper" id="starting-gear">
+      <h2>Снаряжение при создании</h2>
+      <p>Проверь, какие инструменты сыщик носит с собой и какое имущество уже входит в его достаток. <a href="equipment.html">Снаряжение, наличные и активы</a></p>
+    </section>
+    </div>
+  </main>
+  <footer class="shell site-footer">
+    <p>Зов Ктулху · 7-я редакция</p>
+  </footer>
+</body>
+</html>

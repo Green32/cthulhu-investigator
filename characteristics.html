@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>Характеристики сыщика | Полевой справочник</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <script src="navigation.js" defer></script>
+  <script src="data/characteristics.js" defer></script>
+  <script src="render-data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Полевой справочник</a>
+      <div class="nav-group site-nav-group" data-menu-label="Меню">
+        <nav class="site-nav" aria-label="Разделы справочника">
+          <a href="creation.html" aria-current="true">Создание сыщика</a>
+          <a href="rules.html">Правила игры</a>
+          <a href="professions.html">Профессии</a>
+          <a href="items.html">Предметы</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <noscript><p class="lead">Для просмотра таблиц и списков включи JavaScript.</p></noscript>
+    <div class="nav-group chapter-nav-group" data-menu-label="Этапы создания">
+      <nav class="chapter-nav" aria-label="Создание сыщика">
+        <a href="creation.html">Порядок создания</a>
+        <a href="characteristics.html" aria-current="page">Характеристики</a>
+        <a href="attributes.html">Производные</a>
+        <a href="professions.html">Профессии</a>
+        <a href="skills.html">Навыки</a>
+        <a href="backstory.html">Предыстория</a>
+        <a href="equipment.html">Снаряжение</a>
+      </nav>
+    </div>
+    <header class="masthead">
+      <h1>Характеристики сыщика</h1>
+      <div class="nav-group section-nav-group" data-menu-label="На этой странице">
+        <nav class="section-nav" aria-label="На этой странице">
+          <a href="#rolls">Броски</a>
+          <a href="#arrays">Готовые массивы</a>
+          <a href="#points">Покупка</a>
+          <a href="#age">Возраст</a>
+          <a href="#meaning">Значения</a>
+        </nav>
+      </div>
+      <p class="lead">Выбери любой из трех основных способов. Альтернативы согласуй с группой и Хранителем.</p>
+    </header>
+    <div class="stack">
+    <section class="paper" id="rolls">
+      <h2>Вариант 1. Броски</h2>
+      <p><strong>3D6 × 5</strong> отдельно для СИЛ, ВЫН, ЛВК, НАР и МОЩ. <strong>(2D6 + 6) × 5</strong> отдельно для ТЕЛ, ИНТ и ОБР.</p>
+      <details>
+        <summary>Единая формула · по общему согласованию</summary>
+        <p>Сделай восемь бросков <strong>(2D6 + 5) × 5</strong> и распредели результаты между характеристиками.</p>
+      </details>
+      <details>
+        <summary>Опции бросков</summary>
+        <ol>
+          <li><strong>Переброс с нуля.</strong> Если три значения или больше ниже 50%, Хранитель может разрешить перебросить весь набор.</li>
+          <li><strong>Замена низких результатов.</strong> Если несколько результатов низкие, например три ниже 10 до умножения на 5, брось 1D6 и распредели эти пункты между наименьшими бросками до умножения.</li>
+          <li><strong>Свободное распределение.</strong> Сделай пять бросков 3D6 и три броска 2D6 + 6. Умножь каждый результат на 5 и расставь по своему выбору. Для ИНТ и ТЕЛ рекомендуются хотя бы 40%.</li>
+        </ol>
+      </details>
+    </section>
+    <section class="paper" id="arrays">
+      <h2>Вариант 2. Готовые массивы</h2>
+      <p>Распредели между восемью характеристиками <strong>80, 70, 60, 60, 50, 50, 50, 40</strong>.</p>
+      <details>
+        <summary>Массивы на 480 пунктов · по общему согласованию</summary>
+        <p>Выбери строку или брось <strong>1D10</strong>, затем распредели значения.</p>
+      <div data-guide-section="characteristics.arrays"></div>
+      </details>
+    </section>
+    <section class="paper" id="points">
+      <h2>Вариант 3. Покупка за пункты</h2>
+      <p>Распредели <strong>460 пунктов</strong>. Обычный диапазон одной характеристики – от 15% до 90%. Для ИНТ и ТЕЛ минимум 40%, если с Хранителем не согласовано другое.</p>
+      <details>
+        <summary>Расширенная покупка · по общему согласованию</summary>
+        <p>Распредели <strong>480 пунктов</strong>. Максимум одной характеристики – 90%, рекомендуемый минимум – 30%.</p>
+      </details>
+      <details>
+        <summary>Опция для сыщиков экстра-класса</summary>
+        <p>По согласованию с Хранителем после любого метода брось <strong>1D10</strong>, читая грани как 0–9, и распредели выпавшие пункты между характеристиками.</p>
+      </details>
+    </section>
+    <section class="paper" id="age">
+      <h2>Модификаторы возраста</h2>
+      <p>Примени одну строку. Возрастные поправки при создании не складываются.</p>
+      <div data-guide-section="characteristics.age"></div>
+      <h3>Улучшение ОБР</h3>
+      <p>Брось <strong>1D100</strong>. Если выпало больше текущей ОБР, добавь <strong>1D10</strong> до максимума 99. Следующую проверку сравни с обновленным значением.</p>
+    </section>
+    <section class="paper" id="meaning">
+      <h2>Как читать характеристики</h2>
+      <div data-guide-section="characteristics.meaning"></div>
+    </section>
+    </div>
+    <nav class="pagination" aria-label="Соседние шаги">
+      <a href="creation.html">Порядок создания</a>
+      <a href="attributes.html">Производные</a>
+    </nav>
+  </main>
+  <footer class="shell site-footer">
+    <p>Зов Ктулху · 7-я редакция</p>
+  </footer>
+</body>
+</html>

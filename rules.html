@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>Правила игры | Полевой справочник</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Полевой справочник</a>
+      <div class="nav-group site-nav-group" data-menu-label="Меню">
+        <nav class="site-nav" aria-label="Разделы справочника">
+          <a href="creation.html">Создание сыщика</a>
+          <a href="rules.html" aria-current="page">Правила игры</a>
+          <a href="professions.html">Профессии</a>
+          <a href="items.html">Предметы</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <header class="masthead">
+      <h1>Правила игры</h1>
+      <div class="nav-group section-nav-group" data-menu-label="На этой странице">
+        <nav class="section-nav" aria-label="На этой странице">
+          <a href="#checks">Проверки</a>
+          <a href="#luck">Удача</a>
+          <a href="#development">Развитие</a>
+        </nav>
+      </div>
+    </header>
+    <div class="stack">
+    <section class="paper" id="checks">
+      <h2>Проверки навыков</h2>
+      <p>Хранитель называет навык и сложность. Брось <strong>1D100</strong>. Для обычного успеха результат должен быть не выше полного значения, для трудного – половины, для чрезвычайного – пятой части. Дроби округляй вниз.</p>
+      <p>Если подходят несколько навыков, Хранитель заранее говорит, хватит ли одного успеха или нужны все. Сравни с каждым один и тот же бросок.</p>
+      <p>При повторной проверке объясни, как сыщик меняет подход. Хранитель определяет последствия нового провала. <a href="skills.html#base">Базовые значения навыков</a></p>
+    </section>
+    <section class="paper" id="luck">
+      <h2>Пункты Удачи</h2>
+      <p><strong>Необязательное правило.</strong> После обычного броска навыка или характеристики каждый потраченный пункт Удачи снижает выпавшее число на 1. Не используй Удачу для повторного броска, проверок Удачи или Рассудка, бросков урона и потери Рассудка. Успех с тратой Удачи не дает отметку для улучшения.</p>
+      <p>Для восстановления после встречи брось 1D100. Если результат выше текущей Удачи, верни 1D10 пунктов до максимума 99.</p>
+    </section>
+    <section class="paper" id="development">
+      <h2>Развитие сыщика</h2>
+      <p>Между расследованиями Хранитель учитывает работу, долги, покупки и другие события, которые сказались на <a href="equipment.html#money">Средствах</a>. Для обучения ориентир – до 1D10 пунктов навыка за четыре игровых месяца.</p>
+      <p>При поиске знакомого объясни, откуда сыщик может его знать. Хранитель решает, нужна ли проверка. Если сыщик перешел возрастной порог во время кампании, применяются поправки за каждый вновь пройденный порог.</p>
+    </section>
+    </div>
+  </main>
+  <footer class="shell site-footer">
+    <p>Зов Ктулху · 7-я редакция</p>
+  </footer>
+</body>
+</html>

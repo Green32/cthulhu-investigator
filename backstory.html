@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>Предыстория сыщика | Полевой справочник</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <script src="navigation.js" defer></script>
+  <script src="data/backstory.js" defer></script>
+  <script src="render-data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Полевой справочник</a>
+      <div class="nav-group site-nav-group" data-menu-label="Меню">
+        <nav class="site-nav" aria-label="Разделы справочника">
+          <a href="creation.html" aria-current="true">Создание сыщика</a>
+          <a href="rules.html">Правила игры</a>
+          <a href="professions.html">Профессии</a>
+          <a href="items.html">Предметы</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <noscript><p class="lead">Для просмотра таблиц и списков включи JavaScript.</p></noscript>
+    <div class="nav-group chapter-nav-group" data-menu-label="Этапы создания">
+      <nav class="chapter-nav" aria-label="Создание сыщика">
+        <a href="creation.html">Порядок создания</a>
+        <a href="characteristics.html">Характеристики</a>
+        <a href="attributes.html">Производные</a>
+        <a href="professions.html">Профессии</a>
+        <a href="skills.html">Навыки</a>
+        <a href="backstory.html" aria-current="page">Предыстория</a>
+        <a href="equipment.html">Снаряжение</a>
+      </nav>
+    </div>
+    <header class="masthead">
+      <h1>Предыстория сыщика</h1>
+      <div class="nav-group section-nav-group" data-menu-label="На этой странице">
+        <nav class="section-nav" aria-label="На этой странице">
+          <a href="#notes">Что записать</a>
+          <a href="#connection">Ключевая связь</a>
+          <a href="#ideas">Идеи для биографии</a>
+        </nav>
+      </div>
+    </header>
+    <div class="stack">
+    <section class="paper" id="notes">
+      <h2>Что записать</h2>
+      <p>Заполни хотя бы три из шести граф. Одного предложения на запись достаточно.</p>
+      <ul>
+        <li><strong>Описание и черты.</strong> Что заметно сразу и как сыщик ведет себя.</li>
+        <li><strong>Идеалы и принципы.</strong> Во что он верит и что готов защищать.</li>
+        <li><strong>Значимые люди, важные места и ценное имущество.</strong> Запиши, что именно связывает сыщика с человеком, местом или вещью.</li>
+      </ul>
+    </section>
+    <section class="paper" id="connection">
+      <h2>Ключевая связь</h2>
+      <p>Отметь звездочкой самую важную запись. Связь помогает восстанавливать Рассудок между приключениями. Если ей грозит утрата, сыщик должен получить шанс ее спасти. При утрате проверь Рассудок с потерей <strong>1/1D6</strong>.</p>
+    </section>
+    <section class="paper" id="ideas">
+      <h2>Идеи для биографии</h2>
+      <p>Выбери идеи или брось <strong>1D10</strong> отдельно для каждого столбца. Для значимого человека определи и роль, и причину привязанности.</p>
+      <div data-guide-section="backstory.ideals"></div>
+      <div data-guide-section="backstory.connections"></div>
+    </section>
+    </div>
+    <nav class="pagination" aria-label="Соседние шаги">
+      <a href="skills.html">Навыки</a>
+      <a href="equipment.html">Снаряжение</a>
+    </nav>
+  </main>
+  <footer class="shell site-footer">
+    <p>Зов Ктулху · 7-я редакция</p>
+  </footer>
+</body>
+</html>

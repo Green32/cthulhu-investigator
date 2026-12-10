@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>Навыки сыщика | Полевой справочник</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css">
+  <script src="navigation.js" defer></script>
+  <script src="data/skills.js" defer></script>
+  <script src="render-data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Полевой справочник</a>
+      <div class="nav-group site-nav-group" data-menu-label="Меню">
+        <nav class="site-nav" aria-label="Разделы справочника">
+          <a href="creation.html" aria-current="true">Создание сыщика</a>
+          <a href="rules.html">Правила игры</a>
+          <a href="professions.html">Профессии</a>
+          <a href="items.html">Предметы</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <noscript><p class="lead">Для просмотра таблиц и списков включи JavaScript.</p></noscript>
+    <div class="nav-group chapter-nav-group" data-menu-label="Этапы создания">
+      <nav class="chapter-nav" aria-label="Создание сыщика">
+        <a href="creation.html">Порядок создания</a>
+        <a href="characteristics.html">Характеристики</a>
+        <a href="attributes.html">Производные</a>
+        <a href="professions.html">Профессии</a>
+        <a href="skills.html" aria-current="page">Навыки</a>
+        <a href="backstory.html">Предыстория</a>
+        <a href="equipment.html">Снаряжение</a>
+      </nav>
+    </div>
+    <header class="masthead">
+      <h1>Навыки сыщика</h1>
+      <div class="nav-group section-nav-group" data-menu-label="На этой странице">
+        <nav class="section-nav" aria-label="На этой странице">
+          <a href="#allocate">Распределение</a>
+          <a href="#base">Базовые значения</a>
+          <a href="#quick">Блиц-метод</a>
+        </nav>
+      </div>
+    </header>
+    <div class="stack">
+    <section class="paper" id="allocate">
+      <h2>Распределение пунктов</h2>
+      <ol>
+        <li>Потрать профессиональные пункты на навыки <a href="professions.html">выбранной профессии</a> и «Средства». База «Средств» – 0%, итог должен попасть в диапазон профессии.</li>
+        <li>Посчитай <strong>ИНТ × 2</strong> для личных навыков. Этими пунктами можно дополнить профессиональные навыки.</li>
+        <li>Прибавь вложенные пункты к базе. Запиши полное, половинное и пятое значения с округлением вниз. Нераспределенные пункты сгорают.</li>
+        <li>Навыки со специализациями записывай отдельно. Для вложения пунктов в «Мифы Ктулху» нужно согласие Хранителя.</li>
+      </ol>
+      <p>Например, Внимание с базой 25% и 30 вложенными пунктами записывается как <strong>55 / 27 / 11</strong>. Три итоговых значения Уклонения продублируй в боевом блоке.</p>
+    </section>
+    <section class="paper" id="base">
+      <h2>Базовые значения навыков</h2>
+      <div data-guide-section="skills.base"></div>
+      <h3>Специализации</h3>
+      <div data-guide-section="skills.specializations"></div>
+      <p>Учитывай эпоху. Компьютеры и электроника относятся к современности, а необычные навыки выводятся на лист по согласованию с Хранителем.</p>
+    </section>
+    <section class="paper" id="quick">
+      <h2>Блиц-метод</h2>
+      <p>По быстрому варианту восемь профессиональных навыков и «Средства» получают значения <strong>70, 60, 60, 50, 50, 50, 40, 40, 40</strong> напрямую. Четырем личным навыкам добавь по 20 к базе.</p>
+      <p>Если верхняя граница «Средств» ниже 40, возьми допустимое значение, а остаток от 40 передай другим навыкам.</p>
+    </section>
+    </div>
+    <nav class="pagination" aria-label="Соседние шаги">
+      <a href="professions.html">Профессии</a>
+      <a href="backstory.html">Предыстория</a>
+    </nav>
+  </main>
+  <footer class="shell site-footer">
+    <p>Зов Ктулху · 7-я редакция</p>
+  </footer>
+</body>
+</html>
